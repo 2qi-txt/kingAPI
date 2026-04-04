@@ -5,6 +5,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+from config_api.settings import ZHIPUAI_API_KEY, ZHIPUAI_API_URL, ZHIPUAI_ASSISTANT_ID
 
 # 从项目配置中导入智谱AI的密钥和接口地址
 from config_api.settings import ZHIPUAI_API_KEY, ZHIPUAI_API_URL
@@ -184,15 +185,20 @@ class ChatGLMGenerateView(APIView):
         }
 
         request_body = {
-            "model": "glm-4-flash-250414",
-            "messages": [
-                {"role": "system", "content": "你是校园文案助手，生成简洁友好的校园相关文案，贴合学生群体。"},
-                {"role": "user", "content": user_prompt}
-            ],
-            "temperature": temperature,
-            "top_p": 0.9,
+            "assistant_id": ZHIPUAI_ASSISTANT_ID,  # 这里！！不是agent_id！！
+            "user_id": "test_user",
             "stream": False,
-            "max_tokens": 512,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": user_prompt
+                        }
+                    ]
+                }
+            ]
         }
 
         # 3. 发送请求给智谱AI，并处理响应
@@ -231,7 +237,7 @@ class ChatGLMGenerateView(APIView):
                 user_prompt=user_prompt,
                 ai_content=ai_content,
                 temperature=temperature,
-                model="glm-4-flash-250414"
+                model="hunyuan-light"
             )
         except Exception as e:
             return Response({
@@ -306,13 +312,20 @@ class ChatGLMOptimizeView(APIView):
             "Content-Type": "application/json"
         }
         request_body = {
-            "model": "glm-4-flash-250414",
+            "assistant_id": ZHIPUAI_ASSISTANT_ID,
+            "user_id": "test_user",
+            "stream": False,
             "messages": [
-                {"role": "system", "content": "你是专业文案优化助手，按要求优化文案并返回指定JSON格式"},
-                {"role": "user", "content": user_prompt}
-            ],
-            "temperature": 0.7,
-            "max_tokens": 1024
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": user_prompt
+                        }
+                    ]
+                }
+            ]
         }
 
         # 4. 调用智谱AI接口
@@ -365,7 +378,7 @@ class ChatGLMOptimizeView(APIView):
                 focus=json.dumps(focus),
                 length_control=length_control,
                 target_audience=target_audience,
-                model="glm-4-flash-250414"
+                model="hunyuan-light"
             )
         except Exception as e:
             print(f"存数据库失败：{str(e)}")

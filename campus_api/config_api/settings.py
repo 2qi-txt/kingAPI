@@ -151,9 +151,10 @@ STATIC_URL = "static/"
 # Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# 智谱AI配置（原有）
-ZHIPUAI_API_KEY = "06fdc193980d42bf88fb8ba75636a32e.0VYS2hP7IX5K9OVe"
-ZHIPUAI_API_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+# 智谱AI配置（原有）→ 你已经发布成功的智能体
+ZHIPUAI_API_KEY = "lLaCB5aiuuqV5U7dtnDgkJcWvr9Ubn6l"
+ZHIPUAI_API_URL = "https://yuanqi.tencent.com/openapi/v1/agent/chat/completions"
+ZHIPUAI_ASSISTANT_ID = "2040331002198361152"
 
 # 新增：REST Framework配置（可选，优化接口返回）
 REST_FRAMEWORK = {
